@@ -8,7 +8,8 @@ img {
   width: 100%;
 }
 
-ol, ul {
+ol,
+ul {
   list-style: none;
 }
 
@@ -56,15 +57,15 @@ ol, ul {
   margin-top: 10px;
   width: 100%;
   height: 250px;
+
+  img {
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+  }
 }
 
-.itemImage img {
-  object-fit: contain;
-  width: 100%;
-  height: 100%;
-}
-
-.itemContent{
+.itemContent {
   margin-top: 10px;
   display: flex;
   flex-direction: column;
@@ -81,7 +82,7 @@ ol, ul {
   font-size: 18px;
 }
 
-.cartContainer{
+.cartContainer {
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
@@ -99,12 +100,12 @@ ol, ul {
 .cartImg {
   width: 100px;
   height: 100px;
-}
 
-.cartItem img {
-  object-fit: contain;
-  width: 100%;
-  height: 100%;
+  img {
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+  }
 }
 
 .cartItemContent {
@@ -119,6 +120,17 @@ ol, ul {
 
 .countContainer {
   display: flex;
+
+  .count {
+    width: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .decreaseButton {
+    border-radius: 0 0 0 6px;
+  }
 }
 
 .countButton {
@@ -128,13 +140,8 @@ ol, ul {
   border: none;
   border-radius: 0;
   width: 50px;
-}
 
-.countContainer .count {
-  width: 50px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+
 }
 
 .removeButton {
@@ -143,16 +150,12 @@ ol, ul {
   border-radius: 0 0 6px 0;
 }
 
-.countContainer .decreaseButton {
-  border-radius: 0 0 0 6px;
-}
-
-.productContainer{
+.productContainer {
   max-width: 1200px;
   margin: 0 auto;
 }
 
-.productTitle{
+.productTitle {
   text-align: center;
   font-size: 30px;
   color: #2a2a2a;
@@ -167,16 +170,21 @@ ol, ul {
 .productImage {
   width: 40%;
   height: 100%;
-}
 
-.productImage img{
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
 }
 
 .productDescription {
   width: 60%;
+
+  .price {
+    font-size: 38px;
+    text-align: end;
+  }
 }
 
 .productCategory {
@@ -214,25 +222,26 @@ ol, ul {
   color: #393939;
 }
 
-.productDescription .price {
-  font-size: 38px;
-  text-align: end;
-}
+.breadcrumbs {
+  .breadcrumbsList {
+    display: inline-flex;
+    justify-content: flex-start;
+  }
 
-.breadcrumbs .breadcrumbsList {
-  display: inline-flex;
-  justify-content: flex-start;
-}
+  .bcItem {
+    .bcLink {
+      color: #2a2a2a;
+      text-decoration: none;
+    }
+  }
 
-.bcItem .bcLink{
-  color: #2a2a2a;
-  text-decoration: none;
-}
+  .bcItem {
+    .bcText {
+      color: #5f5f5f;
+    }
+  }
 
-.bcItem .bcText {
-  color: #5f5f5f;
-}
-
-.bcSeparator {
-  margin: 0 6px;
+  .bcSeparator {
+    margin: 0 6px;
+  }
 }

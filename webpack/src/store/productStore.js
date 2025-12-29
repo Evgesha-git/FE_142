@@ -3,6 +3,8 @@
  * @property {import("../pages/Catalog-page").ShopData[]} productItems
  */
 
+import axios from "axios"
+
 class ProductStore {
   constructor() {
     /** @type {state} */
@@ -33,13 +35,9 @@ class ProductStore {
 
   async findAll() {
     try {
-      const responce = await fetch('https://fakestoreapi.com/products')
+      const responce = await axios.get('https://fakestoreapi.com/products')
 
-      if (!responce.ok) {
-        throw new Error('Не получилось получить данные')
-      }
-
-      const data = await responce.json()
+      const data = responce.data
       this.setAll(data)
     } catch (error) {
       console.log(error.message)
