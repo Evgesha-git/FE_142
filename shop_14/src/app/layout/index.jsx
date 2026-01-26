@@ -1,14 +1,14 @@
-import { CartContextProvider } from "../../entities/cartAPI/context"
-import { ProductContextProvider } from "../../entities/productAPI"
+// import { CartContextProvider } from "../../entities/cartAPI/context"
+// import { ProductContextProvider } from "../../entities/productAPI"
 import Header from "../header"
 import Router from "../router"
 
 const Layout = () => {
   return (
     <>
-      <CartContextProvider>
+      {/* <CartContextProvider> */}
         <Header />
-        <ProductContextProvider>
+        {/* <ProductContextProvider> */}
           <div
             style={{
               height: 'calc(100vh - 60px)',
@@ -19,8 +19,8 @@ const Layout = () => {
           >
             <Router />
           </div>
-        </ProductContextProvider>
-      </CartContextProvider>
+        {/* </ProductContextProvider> */}
+      {/* </CartContextProvider> */}
     </>
   )
 }

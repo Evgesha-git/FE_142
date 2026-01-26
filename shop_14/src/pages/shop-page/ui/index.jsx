@@ -1,23 +1,41 @@
-import { useContext, useEffect, useState } from "react"
-import { ProductContext } from "../../../entities/productAPI/context"
+import { useEffect, useState } from "react"
+// import { ProductContext } from "../../../entities/productAPI/context"
 import style from './shop.module.css'
 import ProductFilter from "./components/ProductFilter/ProductFilter"
 import ProductCard from "./components/ProductCard/ProductCard"
+import { observer } from 'mobx-react-lite'
+import { productStore } from "../../../entities/productAPI/store"
 
 const ShopPage = () => {
   const [filterString, setFilterString] = useState('')
   const [filtredItems, setFiltredItems] = useState([])
 
-  const { products } = useContext(ProductContext)
+  // const { products } = useContext(ProductContext)
+
+  const fetchData = async () => {
+    try {
+      if (!productStore.items.length) {
+        await productStore.findAll()
+      }
+    } catch (error) {
+      if (error instanceof Error) {
+        console.log(error.message)
+      }
+    }
+  }
 
   useEffect(() => {
     if (!filterString.trim().length) {
-      setFiltredItems(products)
+      setFiltredItems(productStore.items)
     } else {
-      const filtredItems = products.filter(item => item.title.toLowerCase().includes(filterString.trim().toLowerCase()))
+      const filtredItems = productStore.items.filter(item => item.title.toLowerCase().includes(filterString.trim().toLowerCase()))
       setFiltredItems(filtredItems)
     }
-  }, [filterString, products])
+  }, [filterString, productStore.items])
+
+  useEffect(() => {
+    fetchData()
+  }, [])
 
   return (
     <div className={style.container}>
@@ -31,4 +49,4 @@ const ShopPage = () => {
   )
 }
 
-export default ShopPage
+export default observer(ShopPage)

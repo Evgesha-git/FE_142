@@ -1,6 +1,10 @@
-import { useContext } from 'react'
+// import { useContext } from 'react'
+// import { observer } from 'mobx-react-lite'
 import style from './ProductCard.module.css'
-import { CartContext } from '../../../../../entities/cartAPI/context'
+// import { cartStore } from '../../../../../entities/cartAPI'
+import ProductCounter from '../ProductCounter/ProductCounter'
+import { formatPrice } from '../../../../../shared/utils/firmatPrice'
+// import { CartContext } from '../../../../../entities/cartAPI/context'
 
 
 /**
@@ -25,7 +29,7 @@ import { CartContext } from '../../../../../entities/cartAPI/context'
  * @returns 
  */
 const ProductCard = ({ data }) => {
-  const { setToCart } = useContext(CartContext)
+  // const { setToCart } = useContext(CartContext)
 
   return (
     <div className={style.card}>
@@ -35,9 +39,9 @@ const ProductCard = ({ data }) => {
       </div>
       <div className={style.cardFooter}>
         <p className={style.cardCategory}>{data.category}</p>
-        <p className={style.cardPrice}>{data.price}</p>
+        <p className={style.cardPrice}>{formatPrice(data.price)}</p>
       </div>
-      <button onClick={() => setToCart(data.id)}>Добавить в корзину</button>
+      <ProductCounter productId={data.id} />
     </div>
   )
 }
