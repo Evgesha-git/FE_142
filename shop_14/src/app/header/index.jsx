@@ -13,6 +13,22 @@ const Header = () => {
   const [count, setCount] = useState(0)
   // const { cart } = useContext(CartContext)
 
+  const getData = async () => {
+    try {
+      if (!productStore.items.length) {
+        await productStore.findAll()
+      }
+    } catch (error) {
+      if (error instanceof Error) {
+        console.log(error.message)
+      }
+    }
+  }
+
+  useEffect(() => {
+    getData()
+  }, [])
+
   useEffect(() => {
     if (!productStore.items.length) return
 

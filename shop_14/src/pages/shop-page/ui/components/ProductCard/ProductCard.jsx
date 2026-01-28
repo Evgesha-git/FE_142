@@ -4,6 +4,8 @@ import style from './ProductCard.module.css'
 // import { cartStore } from '../../../../../entities/cartAPI'
 import ProductCounter from '../ProductCounter/ProductCounter'
 import { formatPrice } from '../../../../../shared/utils/firmatPrice'
+import { useNavigate } from 'react-router'
+import { Box } from '@mui/material'
 // import { CartContext } from '../../../../../entities/cartAPI/context'
 
 
@@ -30,17 +32,20 @@ import { formatPrice } from '../../../../../shared/utils/firmatPrice'
  */
 const ProductCard = ({ data }) => {
   // const { setToCart } = useContext(CartContext)
+  const navigate = useNavigate()
 
   return (
     <div className={style.card}>
-      <h3 className={style.cardTitle}>{data.title}</h3>
-      <div className={style.cardImage}>
-        <img src={data.image} alt={data.title} />
-      </div>
-      <div className={style.cardFooter}>
-        <p className={style.cardCategory}>{data.category}</p>
-        <p className={style.cardPrice}>{formatPrice(data.price)}</p>
-      </div>
+      <Box onClick={() => navigate(`/catalog/${data.id}`)} sx={{ flexGrow: 1}}>
+        <h3 className={style.cardTitle}>{data.title}</h3>
+        <div className={style.cardImage}>
+          <img src={data.image} alt={data.title} />
+        </div>
+        <div className={style.cardFooter}>
+          <p className={style.cardCategory}>{data.category}</p>
+          <p className={style.cardPrice}>{formatPrice(data.price)}</p>
+        </div>
+      </Box>
       <ProductCounter productId={data.id} />
     </div>
   )

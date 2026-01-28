@@ -1,4 +1,4 @@
-import { makeAutoObservable, runInAction } from "mobx"
+import { autorun, makeAutoObservable, reaction, runInAction } from "mobx"
 
 /**
  * @typedef {object} CartItem
@@ -12,6 +12,17 @@ class CartStore {
 
   constructor() {
     makeAutoObservable(this)
+
+    reaction(
+      () => JSON.stringify(this.items),
+      () => this.setLocalStorage()
+    )
+
+    const disposer = autorun(() => {
+      const data = localStorage.getItem('cart')
+      this.setAll(JSON.parse(data))
+    })
+    disposer()
   }
 
   setToCart(id) {
@@ -53,7 +64,7 @@ class CartStore {
       } else {
         return item
       }
-    }).filter(item => item)    
+    }).filter(item => item)
   }
 
   setCount(id, value) {
@@ -65,6 +76,14 @@ class CartStore {
     runInAction(() => {
       Reflect.set(item, 'count', +value)
     })
+  }
+
+  setLocalStorage() {
+    localStorage.setItem('cart', JSON.stringify(this.items))
+  }
+
+  setAll(items) {
+    this.items = items
   }
 
   get cartItemById() {

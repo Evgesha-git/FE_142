@@ -32,6 +32,14 @@ class ProductStore {
     this.items = items
   }
 
+  async findById(id) {
+    const item = this.productById[id]
+    if (item) return item
+
+    const responce = await productService.findById(id)
+    return responce.data
+  }
+
   get productById() {
     return this.items.reduce((acc, item) => {
       acc[item.id] = item

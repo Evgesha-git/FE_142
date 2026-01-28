@@ -9,6 +9,10 @@ class ProductService {
   findAll(params) {
     return axiosInstance.get(this.baseEndpoint, { params })
   }
+
+  findById(id, params) {
+    return axiosInstance.get(`${this.baseEndpoint}/${id}`, { params })
+  }
 }
 
 const productService = new ProductService('/products')
