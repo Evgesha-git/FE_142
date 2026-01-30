@@ -1,6 +1,7 @@
 import { Box, Rating, Typography } from "@mui/material"
-import ButtonBox from "../ButtonBox/ButtonBox"
+// import ButtonBox from "../ButtonBox/ButtonBox"
 import { formatPrice } from "../../../../../shared/utils/firmatPrice"
+import ButtonBox from "@widgets/ButtonBox"
 
 /**
  * 

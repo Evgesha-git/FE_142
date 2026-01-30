@@ -57,4 +57,4 @@ const ButtonBox = ({ productId }) => {
   )
 }
 
-export default observer(ButtonBox)
+// export default observer(ButtonBox)

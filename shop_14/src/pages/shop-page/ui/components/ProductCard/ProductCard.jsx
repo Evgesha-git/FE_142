@@ -2,10 +2,11 @@
 // import { observer } from 'mobx-react-lite'
 import style from './ProductCard.module.css'
 // import { cartStore } from '../../../../../entities/cartAPI'
-import ProductCounter from '../ProductCounter/ProductCounter'
+// import ProductCounter from '../ProductCounter/ProductCounter'
 import { formatPrice } from '../../../../../shared/utils/firmatPrice'
 import { useNavigate } from 'react-router'
 import { Box } from '@mui/material'
+import ButtonBox from '@widgets/ButtonBox'
 // import { CartContext } from '../../../../../entities/cartAPI/context'
 
 
@@ -36,7 +37,7 @@ const ProductCard = ({ data }) => {
 
   return (
     <div className={style.card}>
-      <Box onClick={() => navigate(`/catalog/${data.id}`)} sx={{ flexGrow: 1}}>
+      <Box onClick={() => navigate(`/catalog/${data.id}`)} sx={{ flexGrow: 1 }}>
         <h3 className={style.cardTitle}>{data.title}</h3>
         <div className={style.cardImage}>
           <img src={data.image} alt={data.title} />
@@ -46,7 +47,8 @@ const ProductCard = ({ data }) => {
           <p className={style.cardPrice}>{formatPrice(data.price)}</p>
         </div>
       </Box>
-      <ProductCounter productId={data.id} />
+      {/* <ProductCounter productId={data.id} /> */}
+      <ButtonBox productId={data.id} />
     </div>
   )
 }

@@ -40,6 +40,9 @@ class ProductStore {
     return responce.data
   }
 
+  /**
+   * @returns {{[key: number]: Product}}
+   */
   get productById() {
     return this.items.reduce((acc, item) => {
       acc[item.id] = item

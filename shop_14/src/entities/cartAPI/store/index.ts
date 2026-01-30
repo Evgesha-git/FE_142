@@ -1,14 +1,12 @@
 import { autorun, makeAutoObservable, reaction, runInAction } from "mobx"
 
-/**
- * @typedef {object} CartItem
- * @property {number} id
- * @property {number} count
- */
+export type CartItemType = {
+  id: number
+  count: number
+}
 
 class CartStore {
-  /** @type {CartItem[]} */
-  items = []
+  items: CartItemType[] = []
 
   constructor() {
     makeAutoObservable(this)
@@ -20,12 +18,14 @@ class CartStore {
 
     const disposer = autorun(() => {
       const data = localStorage.getItem('cart')
+      if (!data) return
+      if (!JSON.parse(data)) return
       this.setAll(JSON.parse(data))
     })
     disposer()
   }
 
-  setToCart(id) {
+  setToCart(id: number) {
     const item = this.cartItemById[id]
 
     if (item) return
@@ -40,7 +40,7 @@ class CartStore {
     })
   }
 
-  increase(id) {
+  increase(id: number) {
     const item = this.cartItemById[id]
 
     if (!item) return
@@ -52,7 +52,7 @@ class CartStore {
     })
   }
 
-  decrease(id) {
+  decrease(id: number) {
     this.items = this.items.map(item => {
       if (item.id === id) {
         item.count -= 1
@@ -64,10 +64,10 @@ class CartStore {
       } else {
         return item
       }
-    }).filter(item => item)
+    }).filter(item => !!item)
   }
 
-  setCount(id, value) {
+  setCount(id: number, value: number) {
     const item = this.cartItemById[id]
 
     if (!item) return
@@ -82,12 +82,12 @@ class CartStore {
     localStorage.setItem('cart', JSON.stringify(this.items))
   }
 
-  setAll(items) {
+  setAll(items: CartItemType[]) {
     this.items = items
   }
 
   get cartItemById() {
-    return this.items.reduce((acc, item) => {
+    return this.items.reduce((acc: { [key: number]: CartItemType }, item) => {
       acc[item.id] = item
       return acc
     }, {})
