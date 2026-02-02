@@ -1,23 +1,10 @@
 import { makeAutoObservable } from 'mobx'
 import { productService } from '../service'
+import { ProductType } from '@shared/types'
 
-/**
- * @typedef {object} Product
- * @property {number} id
- * @property {string} title
- * @property {number} price
- * @property {string} description
- * @property {string} category
- * @property {string} image
- * @property {{
- *  rate: number
- *  count: number
- * }} rating
- */
 
 class ProductStore {
-  /** @type {Product[]} */
-  items = []
+  items: ProductType[] = []
 
   constructor() {
     makeAutoObservable(this)
@@ -28,11 +15,11 @@ class ProductStore {
     this.setAll(responce.data)
   }
 
-  setAll(items) {
+  setAll(items: ProductType[]) {
     this.items = items
   }
 
-  async findById(id) {
+  async findById(id: number) {
     const item = this.productById[id]
     if (item) return item
 
@@ -40,11 +27,8 @@ class ProductStore {
     return responce.data
   }
 
-  /**
-   * @returns {{[key: number]: Product}}
-   */
   get productById() {
-    return this.items.reduce((acc, item) => {
+    return this.items.reduce((acc: { [key: number]: ProductType }, item) => {
       acc[item.id] = item
       return acc
     }, {})

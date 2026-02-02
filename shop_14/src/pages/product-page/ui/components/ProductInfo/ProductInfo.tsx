@@ -2,13 +2,15 @@ import { Box, Rating, Typography } from "@mui/material"
 // import ButtonBox from "../ButtonBox/ButtonBox"
 import { formatPrice } from "../../../../../shared/utils/firmatPrice"
 import ButtonBox from "@widgets/ButtonBox"
+import { FC } from 'react'
+import { ProductType } from '@shared/types'
+import * as React from 'react'
 
-/**
- * 
- * @param {{data: import("../../../../../entities/productAPI/store").Product}} param0 
- * @returns 
- */
-const ProductInfo = ({ data }) => {
+type ProductInfoProps = {
+  data: ProductType
+}
+
+const ProductInfo: FC<ProductInfoProps> = ({ data }) => {
 
   return (
     <Box

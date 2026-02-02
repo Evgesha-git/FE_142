@@ -2,13 +2,14 @@ import { Link } from 'react-router'
 import style from './header.module.css'
 import { observer } from 'mobx-react-lite'
 import { cartStore } from '../../entities/cartAPI'
-import { useEffect, useState } from 'react'
+import { FC, useEffect, useState } from 'react'
 import { productStore } from '../../entities/productAPI/store'
 import { formatPrice } from '../../shared/utils/firmatPrice'
+import * as React from 'react'
 // import { useContext } from 'react'
 // import { CartContext } from '../../entities/cartAPI/context'
 
-const Header = () => {
+const Header: FC = () => {
   const [price, setPrice] = useState(0)
   const [count, setCount] = useState(0)
   // const { cart } = useContext(CartContext)
@@ -33,7 +34,6 @@ const Header = () => {
     if (!productStore.items.length) return
 
     const price = cartStore.items.reduce((acc, item) => {
-      /** @type {import('../../entities/productAPI/store').Product} */
       const product = productStore.productById[item.id]
       if (!product) return acc
 

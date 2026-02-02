@@ -1,5 +1,6 @@
-import { Product, productStore } from '@entities/productAPI'
+import { productStore } from '@entities/productAPI'
 import { Box, Typography } from '@mui/material'
+import { ProductType } from '@shared/types'
 import { formatPrice } from '@shared/utils/firmatPrice'
 import ButtonBox from '@widgets/ButtonBox'
 import { observer } from 'mobx-react-lite'
@@ -13,7 +14,7 @@ type CartItemProps = {
 }
 
 const CartItem: FC<CartItemProps> = ({ count, id }) => {
-  const [product, setProduct] = useState<Product>()
+  const [product, setProduct] = useState<ProductType>()
 
   useEffect(() => {
     if (!productStore.items.length) return
